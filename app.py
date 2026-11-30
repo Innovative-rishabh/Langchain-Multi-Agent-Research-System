@@ -91,20 +91,35 @@ html, body, [class*="css"] {
 }
 
 /* ── Streamlit input overrides ── */
-.stTextInput > div > div > input {
-    background: rgba(255,255,255,0.06) !important;
-    border: 1px solid rgba(56,189,248,0.25) !important;
-    border-radius: 12px !important;
+
+div[data-testid="stTextInput"] input,
+div[data-baseweb="input"] input {
+    background-color: #102033 !important;
     color: #f8fbff !important;
+    -webkit-text-fill-color: #f8fbff !important;
+    caret-color: #38bdf8 !important;
+    border: 1px solid rgba(56,189,248,0.35) !important;
+    border-radius: 12px !important;
     font-family: 'DM Sans', sans-serif !important;
     font-size: 1rem !important;
     padding: 0.8rem 1rem !important;
     transition: all 0.2s ease !important;
 }
-.stTextInput > div > div > input:focus {
+
+div[data-testid="stTextInput"] input::placeholder,
+div[data-baseweb="input"] input::placeholder {
+    color: #94a3b8 !important;
+    -webkit-text-fill-color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+div[data-testid="stTextInput"] input:focus,
+div[data-baseweb="input"] input:focus {
     border-color: #38bdf8 !important;
     box-shadow: 0 0 0 4px rgba(56,189,248,0.14) !important;
 }
+
+div[data-testid="stTextInput"] label,
 .stTextInput > label {
     font-family: 'DM Mono', monospace !important;
     font-size: 0.72rem !important;
@@ -112,6 +127,11 @@ html, body, [class*="css"] {
     text-transform: uppercase !important;
     color: #38bdf8 !important;
     font-weight: 500 !important;
+}
+
+div[data-testid="stTextInput"] input:-webkit-autofill {
+    -webkit-text-fill-color: #f8fbff !important;
+    transition: background-color 9999s ease-in-out 0s !important;
 }
 
 /* ── Button ── */
