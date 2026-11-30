@@ -323,6 +323,70 @@ details summary {
     margin-top: 3rem;
     letter-spacing: 0.08em;
 }
+ /* ── Research output visibility fix ── */
+
+/* Main text, lists and tables */
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown td,
+.stMarkdown th {
+    color: #d8e2f0 !important;
+}
+
+/* Headings */
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3,
+.stMarkdown h4 {
+    color: #f8fbff !important;
+}
+
+/* Bold text */
+.stMarkdown strong,
+.stMarkdown b {
+    color: #ffffff !important;
+}
+
+/* Tables */
+.stMarkdown table {
+    color: #d8e2f0 !important;
+}
+
+.stMarkdown th {
+    color: #f8fbff !important;
+    background-color: #1e293b !important;
+}
+
+.stMarkdown td {
+    color: #d8e2f0 !important;
+}
+
+/* Expander content */
+[data-testid="stExpander"] p,
+[data-testid="stExpander"] li,
+[data-testid="stExpander"] td,
+[data-testid="stExpander"] th {
+    color: #d8e2f0 !important;
+}
+
+/* Expander headings */
+[data-testid="stExpander"] h1,
+[data-testid="stExpander"] h2,
+[data-testid="stExpander"] h3,
+[data-testid="stExpander"] h4 {
+    color: #f8fbff !important;
+}
+
+/* Expander bold text */
+[data-testid="stExpander"] strong,
+[data-testid="stExpander"] b {
+    color: #ffffff !important;
+}
+
+/* Links */
+.stMarkdown a {
+    color: #38bdf8 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -561,6 +625,8 @@ if st.session_state.running and not st.session_state.done:
 
 
 # ── Results display ───────────────────────────────────────────────────────────
+# ── Results display ─────────────────────────────────────────────────────────
+
 r = st.session_state.results
 
 if r:
@@ -568,83 +634,50 @@ if r:
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
 
     st.markdown(
-        '<div class="section-heading">Results</div>',
+        '<div class="section-heading">Research Results</div>',
         unsafe_allow_html=True
     )
 
-    # Raw outputs
+    st.caption("Click on any agent below to view its output.")
+
+    # ── Search Agent Output ──
     if "search" in r:
-        with st.expander("🔍 Search Results (raw)", expanded=False):
 
-            st.markdown(
-                f'''
-                <div class="result-panel">
-                    <div class="result-panel-title">
-                        Search Agent Output
-                    </div>
+        with st.expander("🔍  Search Agent — Web Search Results", expanded=False):
 
-                    <div class="result-content">
-                        {r["search"]}
-                    </div>
-                </div>
-                ''',
-                unsafe_allow_html=True
-            )
+            st.markdown(r["search"])
 
+
+    # ── Reader Agent Output ──
     if "reader" in r:
-        with st.expander("📄 Scraped Content (raw)", expanded=False):
 
-            st.markdown(
-                f'''
-                <div class="result-panel">
-                    <div class="result-panel-title">
-                        Reader Agent Output
-                    </div>
+        with st.expander("📄  Reader Agent — Extracted Content", expanded=False):
 
-                    <div class="result-content">
-                        {r["reader"]}
-                    </div>
-                </div>
-                ''',
-                unsafe_allow_html=True
-            )
+            st.markdown(r["reader"])
 
-    # Final report
+
+    # ── Writer Chain Output ──
     if "writer" in r:
 
-        st.markdown("""
-        <div class="report-panel">
-            <div class="panel-label orange">
-                📝 Final Research Report
-            </div>
-        """, unsafe_allow_html=True)
+        with st.expander("📝  Writer Agent — Final Research Report", expanded=True):
 
-        st.markdown(r["writer"])
+            st.markdown(r["writer"])
 
-        st.markdown("</div>", unsafe_allow_html=True)
+            st.download_button(
+                label="⬇ Download Research Report (.md)",
+                data=r["writer"],
+                file_name=f"research_report_{int(time.time())}.md",
+                mime="text/markdown",
+                key="download_report"
+            )
 
-        # Download button
-        st.download_button(
-            label="⬇ Download Report (.md)",
-            data=r["writer"],
-            file_name=f"research_report_{int(time.time())}.md",
-            mime="text/markdown",
-        )
 
-    # Critic feedback
+    # ── Critic Chain Output ──
     if "critic" in r:
 
-        st.markdown("""
-        <div class="feedback-panel">
-            <div class="panel-label green">
-                🧐 Critic Feedback
-            </div>
-        """, unsafe_allow_html=True)
+        with st.expander("🧐  Critic Agent — Review & Feedback", expanded=False):
 
-        st.markdown(r["critic"])
-
-        st.markdown("</div>", unsafe_allow_html=True)
-
+            st.markdown(r["critic"])
 
 # ── Footer ────────────────────────────────────────────────────────────────────
 st.markdown("""
